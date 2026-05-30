@@ -1,8 +1,8 @@
 import requests
 from bs4 import BeautifulSoup
 import json
-# 爬取貼文的網址
-url = 'https://www.ptt.cc/bbs/NBA/index.html'
+# 爬取貼文的網址，換任意看版
+url = 'https://www.ptt.cc/bbs/LoL/index.html'
 # 儲存貼文的列表
 articles = []
 # 已儲存貼文的數量
@@ -57,6 +57,6 @@ for i in range(3): # 也可以寫成 while post_count < 10: 就不用第二個 b
     paging = soup.select('.btn-group-paging a') # 抓網頁最下方所有超連結按鈕，順序為 最舊頁、上一頁、下一頁、最新頁
     url= 'https://www.ptt.cc' + paging[1]['href'] # 拿到上一頁的相對網址，加上主網址變成完整網址
 
-# 儲存為JSON檔案
-with open('ptt_NBA.json', 'w', encoding='utf-8') as f:
+# 儲存為JSON檔案，換任意看板
+with open('ptt_LoL.json', 'w', encoding='utf-8') as f:
     json.dump(articles, f, ensure_ascii=False, indent=2)
